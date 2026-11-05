@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html {
+    font-optical-sizing: auto;
+    font-size: clamp(12.5px, calc(1.2vw + 5px), 22.5px);
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: clamp(5px, calc(1.2vw + 5px), 10px);
+    }
+}
+
+body {
+    font-family: 'Noto Sans';
+    background: #111;
+    color: #ccc;
+}
+
+a {
+    text-decoration: none;
+    color: #aaa;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #777;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 1.5rem;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+code {
+    font-size: 0.9rem;
+    font-family: 'JetBrains Mono';
+}
+
+footer {
+    width: 100%;
+    padding: 2rem;
+    background: #222;
+    border-top: 2px solid #444;
+}
+
+ul {
+    margin: 0.5rem 2rem;
+    padding: 0;
+}
+
+ul li {
+    margin: 0;
+    padding-bottom: 0.5rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+}
+
+::selection {
+    background: white;
+    color: black;
+}
