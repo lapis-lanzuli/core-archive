@@ -1,32 +1,118 @@
 <h1>core-archive</h1>
 
+<hr />
+
 <p>
-    <b>hey, welcome to the archive!</b>
+    <b>hey, congrats on finding this website!</b> this is like the <i>cooler</i>, <i>alternative</i>
+    <code>lanzoor.dev</code>!
 </p>
 
 <p>
     <b>
-        <code>core-archive</code> is just an archive containing works related to myself
-    </b> that doesn't belong to the main website.
+        this site is just an archive containing works that do not belong to the main website.
+    </b><br />
+
+    this could be because of the project being really old, outdated, or off-topic. most of these
+    works are direct ports of old projects.
 </p>
 
-<p>most of these works are direct ports of old projects.</p>
+<blockquote>
+    <p>
+        <b>
+            please visit
+            <a href="https://www.lanzoor.dev">lanzoor.dev</a> first if you want more information about
+            me.
+        </b><br />
+
+        this is NOT a proper introduction site.
+    </p>
+</blockquote>
+
+<hr />
 
 <ul>
     <li>
-        <a href="/profile-old/index.html">Old Profile</a><br />
-        <b>this is just the old version of my profile.</b> more specifically it's the last version
-        of the old profile ever pushed to <code>lanzoor.dev</code>.<br />
+        <div class="content">
+            <p>
+                <a href="/old-old-profile/index.html">Old Old Profile</a>
+            </p>
+
+            <p>
+                <b> this is the oldest version of my profile, </b> which was <i>first</i> made in
+                October 2025 and published to <code>lanzoor.github.io/profile</code>.
+            </p>
+
+            <p>
+                this version is the last version of the old old profile published to
+                <code>lanzoor.dev/profile</code>. this version dates back to February 2026.
+            </p>
+        </div>
     </li>
     <li>
-        <a href="/anti-lanzoor/index.html">Anti-lanzoor Project</a><br />
-        <b>lanzoor sucks!!111</b> this is a parody of the JPA project that was created for
-        <a href="https://youtu.be/c34k-xff3jk">August Fools.</a><br />
+        <div class="content">
+            <p>
+                <a href="/old-profile/index.html">Old Profile</a>
+            </p>
+
+            <p style="font-size: 1.2rem; color: red;">
+                warning: <i>very questionable</i> design choices coming up ahead lmao
+            </p>
+
+            <p>
+                <b> this is the old version of my profile. </b>
+                more specifically the last version of the old profile ever published to
+                <code>lanzoor.dev/profile</code>, after which it was moved to
+                <code>lanzoor.dev/</code>. i regret making this in the first place.
+            </p>
+        </div>
     </li>
     <li>
-        <a href="https://github.com/Lanzoor/periodica" target="_blank" rel="noopener noreferrer">
-            periodica
-        </a><br />
-        CLI tool made in Python, for displaying element and isotope information.
+        <div class="content">
+            <p>
+                <a href="/anti-lanzoor/index.html">Anti-lanzoor Project</a>
+            </p>
+
+            <p>
+                <b>lanzoor sucks!!111</b>
+                this is a parody of the anti-JPA project that was created for
+                <a href="https://youtu.be/c34k-xff3jk">August Fools</a>.
+            </p>
+        </div>
+    </li>
+    <li>
+        <div class="content">
+            <p>
+                <a
+                    href="https://github.com/Lanzoor/periodica"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    periodica
+                </a>
+            </p>
+
+            <p>
+                <b>CLI tool made in Python, for displaying element and isotope information.</b>
+            </p>
+
+            <p>
+                this is the first ever <i>actual</i> python project i made. it was discontinued in january
+                2026 because, well.......................
+            </p>
+
+            <ol>
+                <li>no one used it</li>
+                <li>THE DATABASE IS MANUAL 😭😭😭😭😭 son</li>
+                <li>the code is like. really bad</li>
+            </ol>
+        </div>
     </li>
 </ul>
+
+<hr />
+
+<p>
+    <b>fun fact!</b> this website you're looking at right now is actually supposed to resemble the
+    design of the
+    <i>first</i> ever version of the old old profile!
+</p>
