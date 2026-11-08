@@ -34,7 +34,7 @@
     <li>
         <div class="content">
             <p>
-                <a href="/old-old-profile/index.html">Old Old Profile</a>
+                <a href="/profile/old-old/index.html">Old Old Profile</a>
             </p>
 
             <p>
@@ -51,7 +51,7 @@
     <li>
         <div class="content">
             <p>
-                <a href="/old-profile/index.html">Old Profile</a>
+                <a href="/profile/old/index.html">Old Profile</a>
             </p>
 
             <p style="font-size: 1.2rem; color: red;">
@@ -63,6 +63,21 @@
                 more specifically the last version of the old profile ever published to
                 <code>lanzoor.dev/profile</code>, after which it was moved to
                 <code>lanzoor.dev/</code>. i regret making this in the first place.
+            </p>
+        </div>
+    </li>
+    <li>
+        <div class="content">
+            <p>
+                <a href="/lanzoor-dev/initial-commit/index.html">lanzoor.dev Initial Commit</a>
+            </p>
+
+            <p>
+                <b
+                    >this is the first ever version that was ever published to <code
+                        >lanzoor.dev</code
+                    >.</b
+                >
             </p>
         </div>
     </li>
@@ -114,5 +129,6 @@
 <p>
     <b>fun fact!</b> this website you're looking at right now is actually supposed to resemble the
     design of the
-    <i>first</i> ever version of the old old profile!
+    <a href="/profile/old-old/initial-commit/index.html"><i>first</i> ever version</a> of the old old
+    profile!
 </p>
