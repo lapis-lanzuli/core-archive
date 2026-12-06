@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+@font-face {
+    font-family: 'Ubuntu';
+    src: url('/assets/fonts/ubuntu/Bold.ttf') format('truetype');
+
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Ubuntu';
+    src: url('/assets/fonts/ubuntu/BoldItalic.ttf') format('truetype');
+
+    font-weight: bold;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Ubuntu';
+    src: url('/assets/fonts/ubuntu/Regular.ttf') format('truetype');
+
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Ubuntu';
+    src: url('/assets/fonts/ubuntu/Italic.ttf') format('truetype');
+
+    font-weight: normal;
+    font-style: italic;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html {
+    font-optical-sizing: auto;
+    font-size: clamp(12.5px, calc(1.2vw + 5px), 22.5px);
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: clamp(5px, calc(1.2vw + 5px), 10px);
+    }
+}
+
+body {
+    font-family: 'Ubuntu';
+    background:
+        radial-gradient(circle at 10% 40%, rgba(100, 0, 255, 0.05) 0%, transparent 50rem),
+        radial-gradient(circle at 80% 90%, rgba(85, 0, 255, 0.05) 0%, transparent 50rem),
+        rgb(13, 10, 16);
+    color: #c9a3ff;
+    line-height: 1.75;
+}
+
+b {
+    color: #e1ccff;
+}
+
+a {
+    text-decoration: none;
+    color: #894aff;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #a68dff;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    margin: 3rem 10%;
+    background: black;
+    border: 0.1rem solid rgb(159, 72, 251);
+    border-radius: 0.1rem;
+
+    min-height: 100vh;
+}
+
+@media (max-width: 960px) {
+    main {
+        margin: 3rem 10%;
+    }
+}
+
+code {
+    font-size: 0.9rem;
+    font-family: 'JetBrains Mono';
+}
+
+footer {
+    width: 100%;
+    padding: 2rem;
+    background: black;
+    border-top: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+ul {
+    margin: 0.5rem 2rem;
+    padding: 0;
+}
+
+ul > li {
+    margin: 0;
+    padding-bottom: 1rem;
+}
+
+ul > li .content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 0.25rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: white;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+}
+
+::selection {
+    background: rgba(126, 27, 255, 0.25);
+    color: white;
+}
+
+blockquote {
+    padding: 1rem;
+    background: rgba(150, 0, 255, 0.1);
+    border-left: 0.1rem solid rgb(150, 0, 255);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 0.25rem;
+}
+
+hr {
+    border: none;
+    border-top: 5px dotted rgb(65, 29, 102);
+}
