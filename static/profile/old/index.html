@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Profile | lanzoor.dev</title>
+
+    <style>
+        /* ==================== Fonts ==================== */
+
+        @font-face {
+            font-family: 'JetBrains Mono';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src:
+                url('./assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2') format('woff2'),
+                url('./assets/fonts/JetBrainsMono/JetBrainsMono-Regular.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'JetBrains Mono';
+            font-style: bold;
+            font-weight: 700;
+            font-display: swap;
+            src:
+                url('./assets/fonts/JetBrainsMono/JetBrainsMono-Bold.woff2') format('woff2'),
+                url('./assets/fonts/JetBrainsMono/JetBrainsMono-Bold.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'JetBrains Mono';
+            font-style: italic;
+            font-weight: 400;
+            font-display: swap;
+            src:
+                url('./assets/fonts/JetBrainsMono/JetBrainsMono-Italic.woff2') format('woff2'),
+                url('./assets/fonts/JetBrainsMono/JetBrainsMono-Italic.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Fira Code';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src:
+                url('./assets/fonts/FiraCode/FiraCode-Regular.woff2') format('woff2'),
+                url('./assets/fonts/FiraCode/FiraCode-Regular.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Fira Code';
+            font-style: bold;
+            font-weight: 700;
+
+            font-display: swap;
+            src:
+                url('./assets/fonts/FiraCode/FiraCode-Bold.woff2') format('woff2'),
+                url('./assets/fonts/FiraCode/FiraCode-Bold.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Brass Mono';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src:
+                url('./assets/fonts/BrassMono/BrassMonoCode-Regular.woff2') format('woff2'),
+                url('./assets/fonts/ttf/BrassMonoCode-Regular.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Brass Mono';
+            font-style: bold;
+            font-weight: 700;
+
+            font-display: swap;
+            src:
+                url('./assets/fonts/BrassMono/BrassMonoCode-Bold.woff2') format('woff2'),
+                url('./assets/fonts/ttf/BrassMonoCode-Bold.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Brass Mono';
+            font-style: italic;
+            font-weight: 400;
+
+            font-display: swap;
+            src:
+                url('./assets/fonts/BrassMono/BrassMonoCode-Italic.woff2') format('woff2'),
+                url('./assets/fonts/ttf/BrassMonoCode-Italic.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Fairfax HD';
+            font-style: normal;
+            font-weight: 400;
+
+            font-display: swap;
+            src:
+                url('./assets/fonts/FairfaxHD/FairfaxHD.woff2') format('woff2'),
+                url('./assets/fonts/FairfaxHD/FairfaxHD.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Space Grotesk';
+            font-style: normal;
+            font-weight: 400;
+
+            font-display: swap;
+            src:
+                url('./assets/fonts/Space_Grotesk/SpaceGrotesk-VariableFont_wght.woff2') format('woff2'),
+                url('./assets/fonts/Space_Grotesk/SpaceGrotesk-VariableFont_wght.ttf') format('truetype');
+        }
+
+        /* ==================== Variables ==================== */
+
+        :root {
+            --large-space: min(2vw, 6rem);
+            --medium-space: min(1vw, 3rem);
+            --small-space: min(0.5vw, 1.5rem);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Brass Mono';
+
+            font-size: 25px;
+            line-height: 1.5;
+            color: #eeeeee;
+
+            transition: background 1s ease;
+        }
+
+        /* ==================== Titles ==================== */
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'JetBrains Mono';
+            font-weight: normal;
+
+            margin: var(--medium-space) 0 var(--large-space) 0;
+        }
+
+        h1 {
+            font-size: 50px;
+            line-height: 1.2;
+
+            color: #d4c1ff;
+            text-shadow: 0 0 20px rgb(115, 60, 226);
+        }
+
+        h1 b,
+        h1 strong {
+            font-size: 75px;
+        }
+
+        h1 b,
+        h1 strong,
+        h2 b,
+        h2 strong,
+        h3 b,
+        h3 strong {
+            color: #9872ff;
+            text-shadow: 0 0 20px #4800ff;
+        }
+
+        h2 {
+            font-size: 40px;
+            line-height: 1.3;
+
+            color: #ab87ff;
+            text-shadow: 0 0 20px rgb(115, 60, 226);
+        }
+
+        h3 {
+            font-size: 35px;
+
+            margin: 0.1em 0;
+            line-height: 1.4;
+
+            color: #f5d0f5;
+            text-shadow: 0 0 20px rgb(115, 60, 226);
+        }
+
+        ul,
+        ol {
+            padding: var(--medium-space) var(--large-space);
+            margin: var(--large-space) 0;
+
+            background-color: rgba(255, 255, 255, 0.075);
+            backdrop-filter: blur(10px);
+            color: #e6e6fa;
+            border-radius: min(0.5vw, 0.2em);
+            box-shadow:
+                0 0 20px rgba(255, 255, 255, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.04);
+
+            transition: background-color 0.2s ease;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        ul:hover,
+        ol:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        ul h3,
+        ol h3 {
+            font-family: 'JetBrains Mono';
+            font-size: 30px;
+
+            margin: 0.75em 0.25em;
+        }
+
+        ul hr,
+        ol hr,
+        blockquote hr,
+        p hr {
+            margin: 0 0.5em 2em 0;
+        }
+
+        b,
+        strong {
+            font-style: bold;
+
+            color: #e6e6fa;
+            text-shadow: 0 0 25px currentColor;
+        }
+
+        i,
+        em {
+            font-style: italic;
+
+            color: #ffe4ff;
+            text-shadow: 0 0 20px rgb(115, 60, 226);
+        }
+
+        a {
+            font-family: 'JetBrains Mono';
+            font-size: 20px;
+
+            display: inline-block;
+
+            text-decoration: none;
+            background: linear-gradient(120deg, #895eff, #4d47ff);
+            color: transparent;
+            text-shadow: 0 10px 20px #5117ff;
+
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            transition:
+                transform 0.1s ease-out,
+                text-shadow 0.2s ease;
+        }
+
+        a:hover {
+            background: linear-gradient(120deg, #a281ff, #8282ff);
+            color: transparent;
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            transform: translateY(-2px);
+        }
+
+        code,
+        kbd {
+            font-family: 'JetBrains Mono';
+
+            padding: 0.1em 0.2em;
+            border-radius: 6px;
+            white-space: normal;
+        }
+
+        code {
+            background-color: rgb(35, 35, 55);
+            color: rgb(170, 190, 220);
+            border: 1px solid rgb(181, 186, 255);
+        }
+
+        kbd {
+            background-color: rgb(29, 29, 29);
+            color: rgb(145, 145, 145);
+            border: 1px solid rgb(100, 100, 100);
+        }
+
+        .dim {
+            opacity: 0.6;
+        }
+
+        hr {
+            margin-left: 0.5em;
+
+            width: auto;
+            height: 5px;
+
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.3));
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            border: none;
+            border-radius: 20px;
+        }
+
+        /* ==================== Other Elements ==================== */
+
+        p {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+
+            padding: 15px;
+            margin-bottom: 1rem;
+
+            transition: background-color 0.2s ease;
+        }
+
+        p:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        blockquote {
+            padding: 0.75em;
+            padding-left: 1.5em;
+            margin: 1em 0;
+
+            color: #e6e6fa;
+            background-color: rgba(255, 255, 255, 0.08);
+
+            border: 5px solid #aaaaaa20;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.08);
+
+            transition:
+                background-color 0.2s ease,
+                box-shadow 0.2s ease,
+                border 0.2s ease;
+        }
+
+        blockquote:hover {
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 5px solid #aaaaaa75;
+            box-shadow: 0 10px 25px #aaaaaa75;
+        }
+
+        table,
+        th,
+        td {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            vertical-align: middle;
+            border: 2px solid rgb(100, 105, 130);
+            border-collapse: collapse;
+            padding: 10px;
+            transition:
+                background-color 0.2s,
+                box-shadow 0.2s;
+        }
+
+        table {
+            margin-top: 1em;
+            margin-bottom: 1em;
+            box-shadow: 0 0 20px rgba(100, 105, 130, 0.5);
+        }
+
+        td:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            box-shadow:
+                0 0 4px 2px rgba(120, 125, 150, 0.5),
+                inset 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        th {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        th:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            box-shadow:
+                0 0 4px 2px rgba(120, 125, 150, 0.6),
+                inset 0 0 7.5px rgba(255, 255, 255, 0.75);
+        }
+
+        .aligned-left {
+            text-align: left;
+        }
+
+        .aligned-center {
+            text-align: center;
+        }
+
+        .aligned-right {
+            text-align: right;
+        }
+
+        .all-unset {
+            all: unset;
+        }
+
+        .brass-mono {
+            font-family: 'Brass Mono';
+        }
+
+        .fira-code {
+            font-family: 'Fira Code';
+        }
+
+        .jetbrains-mono {
+            font-family: 'JetBrains Mono';
+        }
+
+        .fairfax-hd {
+            font-family: 'Fairfax HD';
+        }
+
+        .space-grotesk {
+            font-family: 'Space Grotesk';
+        }
+
+        .section {
+            position: relative;
+
+            min-width: 100vw;
+
+            min-height: 100vh;
+            max-height: none;
+
+            text-align: center;
+            flex: none;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .section.fixed-bg {
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
+            background-size: cover !important;
+            background-attachment: fixed !important;
+        }
+
+        #section-hr {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            margin: 0;
+            width: 100%;
+        }
+
+        .tooltip {
+            position: relative;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .tooltip-label {
+            display: inline-block;
+            position: relative;
+
+            font-weight: bold;
+
+            color: #ffffff;
+            text-shadow: 0 0 25px rgb(116, 51, 255) !important;
+            vertical-align: 0em;
+        }
+
+        .tooltip-text {
+            font-family: 'Fira Code';
+            font-size: 17.5px;
+            user-select: none;
+            display: block;
+
+            visibility: hidden;
+            opacity: 0;
+
+            position: absolute;
+            bottom: 130%;
+            left: 50%;
+            padding: 16px 20px;
+            transform: translate(-50%, -25px);
+
+            background: rgba(50, 4, 111, 0.75);
+            backdrop-filter: blur(4px);
+
+            border: 2px solid rgb(168, 121, 255);
+            box-shadow: inset 0 0 10px rgb(168, 121, 255);
+            border-radius: 12px;
+
+            white-space: nowrap;
+            max-width: calc(100vw - 40px);
+            overflow-wrap: break-word;
+            pointer-events: none;
+
+            transition: all 0.5s ease-in;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+            transform: translate(-50%, 0);
+
+            transition: all 0.1s ease-in;
+        }
+
+        /* ==================== Debug (COMMENT OUT WHEN PRODUCTION) ==================== */
+
+        /* * {
+    outline: 1px solid red !important;
+} */
+
+        /* ==================== The Responsive Zone ==================== */
+
+        @media (max-width: 768px) {
+
+            body,
+            p,
+            blockquote,
+            a {
+                font-size: 20px;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            h1 b,
+            h1 strong {
+                font-size: 50px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+
+            h3 {
+                font-size: 30px;
+            }
+        }
+
+        body {
+            font-size: 22.5px;
+            background: linear-gradient(120deg, black, #38076f);
+
+            overflow-y: hidden;
+        }
+
+        hr {
+            margin-bottom: var(--small-space);
+        }
+
+        /* ==================== Containers ==================== */
+
+        .profile-container {
+            display: absolute;
+            flex-direction: column;
+            align-items: center;
+
+            position: absolute;
+            isolation: isolate;
+            overflow: hidden;
+
+            width: 85vw;
+            height: 80vh;
+
+            margin: 10px 7.5vw;
+
+            padding: 2vw;
+
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            box-shadow:
+                0 25px 50px rgba(255, 255, 255, 0.25),
+                inset 0 0 10px rgba(255, 255, 255, 0.25);
+
+            text-align: center;
+            align-items: center;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .profile-container p {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+
+            padding: 15px;
+            margin-bottom: 1rem;
+
+            transition: background-color 0.2s ease;
+        }
+
+        .profile-container p:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ==================== Pages and Page Animation States ==================== */
+
+        #profile-pages {
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .profile-page {
+            position: relative;
+            inset: 0;
+
+            transform: translateY(100vh);
+            opacity: 0;
+            display: none;
+
+            transition:
+                transform 0.6s ease,
+                opacity 0.75s ease;
+        }
+
+        .profile-page.active {
+            transform: translateY(0);
+            opacity: 1;
+            display: block;
+        }
+
+        .profile-page.off-up {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+
+        .profile-page.off-down {
+            transform: translateY(100vh);
+            opacity: 0;
+        }
+
+        .profile-page.exit-up {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+
+        .profile-page.exit-down {
+            transform: translateY(100vh);
+            opacity: 0;
+        }
+
+        .profile-page.no-transition {
+            transition: none !important;
+        }
+
+        #profile-page-text {
+            font-family: 'Fira Code' !important;
+            font-size: min(1vw, 20px);
+
+            padding: 10px 0 0 0;
+            margin: 0;
+
+            background: none;
+            width: 100%;
+
+            text-align: center;
+        }
+
+        @keyframes smoothFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        #navigation {
+            width: 100%;
+            bottom: 0;
+            left: 0;
+
+            position: fixed;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #navigation button {
+            font-family: 'Fira Code';
+            color: #777;
+            background: none;
+            border: none;
+            margin: 0;
+            transition:
+                text-shadow 0.2s ease,
+                color 0.2s ease;
+        }
+
+        #left-navigation,
+        #right-navigation {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #left-navigation {
+            margin-left: var(--small-space);
+        }
+
+        #right-navigation {
+            margin-right: var(--small-space);
+        }
+
+        #leftest-button,
+        #rightest-button {
+            font-size: min(2vw, 40px);
+        }
+
+        #left-button,
+        #right-button {
+            font-size: min(4vw, 80px);
+        }
+
+        #navigation button:hover {
+            text-shadow: 0 0 25px #777;
+            cursor: default;
+        }
+
+        #navigation button.active {
+            color: #ddd;
+            background: none;
+            border: none;
+        }
+
+        #navigation button.active:hover {
+            color: white;
+            text-shadow: 0 0 50px white;
+            cursor: pointer;
+        }
+
+        #left-navigation {
+            left: var(--small-space);
+        }
+
+        #right-navigation {
+            right: var(--small-space);
+        }
+
+        /* ==================== Picture Blocks ==================== */
+
+        .picture-block {
+            display: flex;
+            position: absolute;
+
+            max-width: 20vw;
+
+            flex-direction: column;
+            align-items: center;
+
+            overflow: hidden;
+        }
+
+        .picture-block p {
+            max-height: 20vw;
+
+            min-width: 10vw;
+
+            text-align: center;
+            margin-top: 20px;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .picture {
+            height: auto;
+            margin-top: 20px;
+
+            border-radius: min(1vw, 1em);
+            border: min(0.1vw, 0.2em) solid white;
+            box-shadow: 0 0 20px white;
+
+            user-select: none;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .picture:hover {
+            box-shadow: 0 25px 25px #aaa;
+            cursor: pointer;
+        }
+
+        /* ==================== Other Miscellaneous Effects ==================== */
+
+        #ripple-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2147483647;
+        }
+
+        /* ==================== Page 1 ==================== */
+
+        #profile-page-1 .profile-container {
+            width: 75vw;
+            height: 80vh;
+
+            margin-left: 12.5vw;
+        }
+
+        /* ==================== Page 2 ==================== */
+
+        #profile-page-2 .profile-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #about-me-header,
+        #interests-header {
+            width: 100%;
+            margin-bottom: var(--large-space);
+        }
+
+        #about-me-content {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        #about-me-pictures,
+        #about-me-ul {
+            position: fixed;
+            flex: 1;
+            margin: 0 var(--medium-space);
+        }
+
+        #about-me-pictures {
+            left: var(--medium-space);
+
+            min-width: 15vw;
+            max-width: 25vw;
+        }
+
+        #about-me-ul {
+            right: var(--medium-space);
+
+            min-width: 50vw;
+            width: 50vw;
+            min-height: 40vh;
+        }
+
+        #profile-picture {
+            width: clamp(80px, 7.5vw, min(12.5vw, 225px));
+            top: var(--large-space);
+        }
+
+        #iris-picture {
+            width: clamp(80px, 12.5vw, min(20vw, 400px));
+            left: var(--large-space);
+        }
+
+        #profile-picture p,
+        #iris-picture p {
+            width: 20vw;
+            font-size: 20px;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        #status-bar {
+            padding: 1em 2em;
+            margin: 2em 0.5em;
+
+            background: linear-gradient(120deg, #222222aa, #555555aa);
+            border: 2px solid #aaa;
+            box-shadow:
+                0 0 20px #aaa,
+                inset 0 0 20px #aaa;
+
+            transition: all 0.2s ease;
+        }
+
+        #status-bar:hover {
+            box-shadow:
+                0 20px 20px #aaa,
+                inset 0 0 30px #ffffff;
+        }
+
+        #favorite-color {
+            background: linear-gradient(90deg, #4b9cff, #4d56ff, #6f36ff, #8c3aff);
+            color: transparent;
+            text-shadow: 0 0 20px #6f43ff;
+
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        /* ==================== Page 3 ==================== */
+
+        #interests-header p {
+            background: none;
+        }
+
+        #interests-main h2 {
+            padding: 0;
+            margin: 0;
+        }
+
+        #languages-table {
+            width: 75vw;
+        }
+
+        #languages-table thead th {
+            font-size: 20px;
+        }
+
+        #languages-table tbody th,
+        #languages-table tbody td {
+            height: 100px;
+        }
+
+        .language-header {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .language-icon {
+            width: 40px;
+            height: 40px;
+            margin-right: 20px;
+            filter: drop-shadow(0 0 5px rgb(130, 130, 130));
+
+            transition: filter 0.2s ease;
+        }
+
+        .language-icon:hover {
+            filter: drop-shadow(0 5px 10px rgb(130, 130, 130));
+        }
+
+        #languages-table tbody th:nth-child(1) {
+            font-weight: normal;
+            font-family: 'Fira Code';
+            font-size: min(2rem, 2vw);
+
+            width: min(300px, 15vw);
+            padding-left: min(30px, 1.5vw);
+
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        #languages-table td:nth-child(2) {
+            width: min(300px, 15vw);
+
+            font-family: 'Fira Code';
+            font-size: min(2rem, 2vw);
+        }
+
+        #languages-table td:nth-child(2) i {
+            font-size: min(1.5rem, 1.5vw);
+        }
+
+        #languages-table tbody td:nth-child(3),
+        #languages-table tbody th:nth-child(3) {
+            width: auto;
+            text-align: left;
+            font-size: 20px;
+        }
+
+        #languages-table tbody i {
+            color: #7d5aff;
+            text-shadow: 0 0 20px #8a4ffe;
+        }
+
+        .fluency-native {
+            color: #21fffb;
+            text-shadow: 0 0 10px #0e6b84;
+        }
+
+        .fluency-green {
+            color: #21ff67;
+            text-shadow: 0 0 10px #0e841a;
+        }
+
+        .fluency-yellow {
+            color: #ecff21;
+            text-shadow: 0 0 10px #84820e;
+        }
+
+        .fluency-orange {
+            color: #ff9f21;
+            text-shadow: 0 0 10px #84490e;
+        }
+
+        .fluency-red {
+            color: #ff2121;
+            text-shadow: 0 0 10px #840e0e;
+        }
+
+        /* ==================== The Responsive Zone ==================== */
+
+        @media (max-width: 480px) {
+
+            #page-description,
+            p,
+            blockquote,
+            ul,
+            ol {
+                font-size: 7.5px;
+            }
+
+            #left-navigation button {
+                font-size: 40px;
+            }
+
+            .tooltip-text {
+                padding: var(--large-space);
+                font-size: 5px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #profile-page-text {
+                font-size: 20px;
+            }
+
+            .container,
+            #profile-page-1 .container {
+                width: 90vw;
+                height: 75vh;
+
+                margin-left: 5vw;
+            }
+
+            #about-me-content {
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+
+                padding: 0;
+            }
+
+            #status-bar {
+                font-size: 20px;
+                max-height: 20vh;
+
+                overflow-y: auto;
+            }
+
+            #about-me-ul,
+            #about-me-pictures {
+                left: 0;
+                right: 0;
+
+                margin: 0;
+                position: relative;
+            }
+
+            #profile-picture {
+                width: 200px;
+                height: 200px;
+            }
+
+            #iris-picture {
+                width: auto;
+                height: 200px;
+            }
+
+            #about-me-ul {
+                min-width: 85%;
+            }
+
+            #about-me-pictures {
+                min-width: 75vw;
+            }
+
+            #about-me-pictures p {
+                min-width: 70vw;
+                padding: var(--medium-space);
+            }
+
+            #left-button,
+            #right-button {
+                font-size: 40px;
+                height: 40px;
+            }
+
+            #leftest-button,
+            #rightest-button {
+                font-size: 20px;
+                height: 20px;
+            }
+
+            #interests-main,
+            #languages-table {
+                width: 75%;
+            }
+
+            #languages-table {
+                height: 75vh !important;
+                overflow-x: auto;
+                overflow-y: auto;
+            }
+
+            #languages-table thead th {
+                font-size: 10px;
+            }
+
+            #languages-table tbody td,
+            #languages-table tbody th {
+                height: 200px;
+                font-size: 15px;
+            }
+
+            .language-icon {
+                width: 20px;
+                height: 20px;
+                margin-right: 20px;
+            }
+        }
+
+        body {
+            margin-top: min(150px, 10vh);
+        }
+
+        #top-panel {
+            user-select: none;
+            position: fixed;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            flex-direction: row;
+
+            inset: 0 0 auto 0;
+
+            height: 150px;
+            max-height: 10vh;
+
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+
+            z-index: 2147483647;
+
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+
+        #top-panel--logo,
+        #top-panel--navigation,
+        #navigation--close {
+            display: flex;
+            position: relative;
+
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: min(10px, 1vh);
+
+            padding: 0 min(20px, 2vh);
+
+            height: 100%;
+        }
+
+        #top-panel p,
+        #navigation-panel p {
+            background: none;
+        }
+
+        #top-panel button,
+        #navigation-panel button {
+            background: none;
+            border: none;
+        }
+
+        #top-panel--logo,
+        #top-panel--logo *,
+        #top-panel--navigation,
+        #top-panel--navigation *,
+        #navigation--close,
+        #navigation--close *,
+        #navigation-panel,
+        #navigation-panel * {
+            border-radius: 0;
+
+            user-select: none;
+            transition:
+                background 0.2s ease,
+                box-shadow 0.2s ease,
+                text-shadow 0.2s ease,
+                transform 0.2s ease,
+                filter 0.2s ease,
+                color 0.2s ease !important;
+        }
+
+        #top-panel div p,
+        #top-panel div button {
+            color: white;
+        }
+
+        #top-panel div:hover {
+            cursor: pointer;
+
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        #top-panel--logo {
+            align-self: flex-start;
+        }
+
+        #top-panel--logo:hover *,
+        #top-panel--navigation:hover *,
+        #navigation--close:hover * {
+            text-shadow: 0 0 10px #bbb;
+        }
+
+        #top-panel--navigation:hover img,
+        #navigation--close:hover img {
+            filter: drop-shadow(0 0 10px #bbb);
+        }
+
+        #top-panel--logo p,
+        #top-panel--navigation p,
+        #navigation--close p {
+            margin: 0;
+            padding: 0;
+            color: white;
+
+            font-size: min(30px, 3vh);
+            font-family: 'Fira Code';
+        }
+
+        #top-panel--navigation {
+            align-self: flex-end;
+        }
+
+        #top-panel--logo p {
+            padding: 0;
+
+            text-shadow: none;
+            font-size: min(45px, 4.5vh);
+            font-family: 'Space Grotesk';
+        }
+
+        #top-panel--logo:hover p {
+            color: rgb(200, 200, 200);
+
+            text-shadow:
+                0 0 10px white,
+                4px 4px 1px rgb(100, 100, 100);
+        }
+
+        #navigation--close p,
+        #navigation--close button {
+            color: white;
+        }
+
+        #navigation--close {
+            justify-content: right;
+
+            top: 0;
+
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+
+            height: 150px;
+            max-height: 10vh;
+
+            cursor: pointer;
+        }
+
+        #top-panel--navigation img,
+        #navigation--close img,
+        .chevron {
+            margin: 0;
+            padding: 0;
+
+            width: min(45px, 4.5vh);
+            height: min(45px, 4.5vh);
+
+            box-shadow: none;
+            border-radius: 0;
+        }
+
+        #navigation-overlay,
+        #navigation-overlay * {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        #navigation-overlay {
+            display: block;
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(2px);
+            box-shadow: inset 0 0 10px black;
+
+            z-index: 2147483647;
+        }
+
+        #navigation-overlay.active,
+        #navigation-overlay.active * {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #navigation-panel {
+            position: fixed;
+
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+
+            width: 40vw;
+            height: 100vh;
+
+            right: 0;
+
+            overflow-y: auto;
+            user-select: none;
+        }
+
+        #navigation-panel nav ul {
+            border-radius: 10px;
+            margin: 10px;
+            line-height: 1;
+
+            background: rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 10px black;
+
+            color: gray;
+        }
+
+        #navigation-panel nav li {
+            position: relative;
+
+            padding: 0;
+            margin: 0.5rem 0;
+            line-height: 1;
+        }
+
+        #navigation-panel nav div {
+            display: flex;
+            gap: 5px;
+
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        #navigation-panel nav a {
+            font-family: 'Fira Code';
+            font-size: min(25px, 5vh);
+
+            color: #ccc;
+            text-shadow: 0 0 10px black;
+            text-decoration: none;
+
+            background: none;
+            padding: 0.5rem;
+            margin: 0;
+
+            height: 100%;
+        }
+
+        #navigation-panel nav ul ul a {
+            font-size: 20px;
+        }
+
+        #navigation-panel nav a:hover {
+            transform: none;
+            text-decoration: underline;
+
+            color: #777;
+            text-shadow: 0 0 10px black;
+
+            cursor: pointer;
+        }
+
+        #top-panel--links {
+            position: absolute;
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+            flex-direction: row;
+            gap: 1rem;
+
+            width: 100vw;
+            height: 100%;
+        }
+
+        #top-panel--links a {
+            font-family: 'Space Grotesk';
+            font-size: 15px;
+
+            padding: 2.5px;
+            color: white;
+            text-shadow: none;
+
+            transition:
+                color 0.2s ease,
+                text-shadow 0.2s ease;
+        }
+
+        #top-panel--links a:hover {
+            text-decoration: none;
+
+            color: rgb(213, 213, 213);
+            text-shadow:
+                4px 4px 1px rgb(165, 165, 165),
+                4px 4px 10px rgb(100, 100, 100),
+                -2px -2px 1px rgb(100, 100, 100),
+                -2px -2px 10px rgb(255, 255, 255);
+
+            transform: none;
+        }
+
+        .dropdown {
+            display: none;
+        }
+
+        .dropdown.open {
+            display: block;
+        }
+
+        .inline-dropdown {
+            display: none;
+        }
+
+        .dropdown.open {
+            display: block;
+        }
+
+        .chevron {
+            width: 30px;
+            height: 30px;
+            font-size: 30px;
+
+            padding: 0;
+            margin: 0;
+            border: none;
+            border-radius: 0;
+            box-shadow: 0;
+
+            transform: rotate(-90deg);
+
+            pointer-events: auto;
+            transition:
+                transform 0.6s ease,
+                filter 0.6s ease;
+        }
+
+        .chevron:hover {
+            box-shadow: 0;
+            filter: drop-shadow(0 0 10px #ffffff);
+        }
+
+        .chevron.open {
+            transform: rotate(0deg);
+        }
+
+        @media (max-width: 768px) {
+            #navigation-panel {
+                width: 75vw;
+            }
+
+            #navigation-panel nav ul a {
+                font-size: 20px;
+            }
+
+            #navigation-panel nav ul ul a {
+                font-size: 17.5px;
+            }
+        }
+
+        @media (max-width: 1080px) {
+            #top-panel--navigation {
+                display: flex;
+            }
+
+            #top-panel--links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <p id="profile-page-text">Page n/s - <b>Placeholder</b></p>
+
+    <div id="profile-pages">
+        <div class="profile-page active" id="javascript-indicator">
+            <div class="profile-container">
+                <h1>- Script Loading Error -</h1>
+
+                <blockquote>
+                    The required JavaScript files could not be loaded. <br>This is most likely because the link to the
+                    required scripts was somehow broken.</b><br>
+                    This may cause parts of the page to appear broken or unresponsive.<br>
+                    Please wait a moment and refresh the page. If the issue continues, please follow the troubleshooting
+                    steps in the <a href="/troubleshooting/javascript-error.html">troubleshooting page</a>!
+                </blockquote>
+            </div>
+        </div>
+
+        <div class="profile-page" id="profile-page-1">
+            <div class="profile-container">
+                <h1>Welcome to my profile!</h1>
+
+                <blockquote>
+                    You can scroll on most elements, and you can hover over
+                    <span class="tooltip">
+                        <span class="tooltip-label">purple</span>
+                        <span class="tooltip-text">Yep, just like this! :D</span>
+                    </span> text for additional information. <b>Have fun! 👋</b><br><br>
+                    <span class="dim">- Use arrow keys or the buttons to navigate between pages. -</span>
+                </blockquote>
+
+                <hr>
+
+                <h2>⚠ Notice</h2>
+
+                <blockquote class="aligned-left">
+                    <b>There's currently a suggestion of moving this profile page to the frontpage of this website,</b>
+                    alongside the FAQs and information.<br>
+                    <i>The development of this profile webpage is currently paused, until I make a decision.</i><br><br>
+                    <s><span class="dim">
+                            This website is a new version of the old profile website. <b>! This website is still
+                                incomplete and experimental. !</b><br>
+                            Head to <a href="/profile-old/">lanzoor.dev/profile-old</a> for the old, complete profile
+                            website!<br>
+                            Please read <a href="/docs/announcements/0004.html">announcement 0004</a> for more
+                            details.<br>
+                            <b>Thank you for your understanding!</b>
+                        </span></s>
+                </blockquote>
+            </div>
+        </div>
+
+        <div class="profile-page" id="profile-page-2">
+            <div class="profile-container">
+                <div id="about-me-header">
+                    <h1>Hello, I'm <b>Lanzoor</b>!</h1>
+
+                    <hr>
+                </div>
+
+                <div id="about-me-content">
+                    <div class="picture-block" id="about-me-pictures">
+                        <h2>My Profile Picture</h2>
+                        <img class="picture" src="./assets/iris-modern.png" id="profile-picture" alt="Profile picture">
+                        <p>
+                            Original character <b>Iris</b> made by me,<br>
+                            drawn by Discord user <code>sweden_finlandia.hoi4</code>
+                        </p>
+
+                        <img class="picture" src="./assets/iris.jpg" id="iris-picture" alt="Picture of Iris">
+                        <p>
+                            Picture of planet <b>MXB 1658-298 b</b>, taken with <a href="https://spaceengine.org/"
+                                target="_blank">SpaceEngine</a><br>
+                            This planet inspired the design for my original character, Iris.
+                        </p>
+                    </div>
+
+                    <ul id="about-me-ul" class="aligned-left">
+                        <blockquote id="status-bar">
+                            <b>Status</b>: 🔥 Fighting dismotivation and programming like crazy</span>
+                        </blockquote>
+
+                        <li>
+                            <h3><b>Name</b>: Lanzoor, Lanzy</h3>
+
+                            <hr>
+
+                            I go by the name of <b>Lanzoor</b> (<b class="fairfax-hd">/lɑn'zɔəɹ/</b>), which is my
+                            primary internet alias.<br>
+                            There's no specific origin in this name, I just thought of it when I was very young.<br>
+                            I also have other aliases, but they are not used anymore.
+                        </li>
+
+                        <li>
+                            <h3><b>Other names</b></h3>
+
+                            <hr>
+
+                            <b>The names listed below aren't legal names, they were made by myself.</b><br><br>
+
+                            My Japanese name is <b class="fairfax-hd">光星 蘭蒼瑠 (こうせい らんそうる)</b>, which means <b>glowing
+                                star + orchid + blue + lapis lazuli</b>. You can still call me <b
+                                class="fairfax-hd">ランジョア</b>!<br><br>
+
+                            My Chinese name is <b class="fairfax-hd">兰<span class="dim">(蘭)</span> 光星 (l&aacute;n
+                                gu&amacr;ngx&imacr;ng)</b>, which means <b>orchid + glowing star</b>.<br><br>
+
+                            I do not have an alias Korean name yet, <span class="dim">(yep, very ironic.)</span> so feel
+                            free to suggest me one!<br>
+
+                            <span class="tooltip">
+                                <span class="tooltip-label">Here</span>
+                                <span class="tooltip-text">
+                                    German, Dutch - <b>Lanzo</b><br>
+                                    toki pona - jan <b>Lanso</b><br>
+                                    Greek - <b>Κόσει Λάνσο</b><br>
+                                    Russian - <b>Косей Лансо</b>
+                                </span>
+                            </span> are my names in other languages!<br>
+                        </li>
+
+                        <li>
+                            <h3><b>Gender</b>: ♂ Male</h3>
+
+                            <hr>
+
+                            My pronouns are <code>he/him/his</code> and <code>they/them</code>, but feel free to use
+                            any. <span class="dim">(any pronoun except <code>it/its</code>)</span>
+                        </li>
+
+                        <li>
+                            <h3><b>Nationality</b>: 🇰🇷 South Korea / GMT+9</h3>
+
+                            <hr>
+
+                            I currently live in <b>🇰🇷 South Korea</b>, although I am considering abroad studying.<br>
+                            My local time is <code id="local-time">YYYY-MM-DD HH:MM:SS</code>, but feel free to send
+                            messages even when I'm offline or asleep.
+                        </li>
+
+                        <li>
+                            <h3><b>Favorite Colors</b>: <span id="favorite-color">Blue / Indigo / Purple</span></h3>
+
+                            <hr>
+
+                            I used to like blue when I was younger. (But that was until he discovered purple.
+                            <i>*thud*</i>)
+                        </li>
+
+                        <li>
+                            <h3><b>Personality</b>: Introverted</h3>
+
+                            <hr>
+
+                            My MBTI is <b>INTP</b>!<br>
+                            <span class="dim">
+                                I - Introverted<br>
+                                N - Overthinks<br>
+                                T - Thinks before empathizing<br>
+                                P - Prefers the flow
+                            </span><br><br>
+                            I have developed ADHD, OCD, and social anxiety due to <i>some reasons</i>.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-page" id="profile-page-3">
+            <div class="profile-container">
+                <div id="interests-header">
+                    <h1>My Interests</h1>
+
+                    <p>
+                        I'mma be honest with you; <b>I have a suprising amount of interests / hobbies.</b><br>
+                        I am going to <i>try</i> to list everything for these 2 pages, though.
+                    </p>
+
+                    <hr>
+                </div>
+
+                <div id="interests-main">
+                    <h2>Studying Languages</h2>
+
+                    <blockquote>
+                        I want to study and experience many languages for my conlangs and for fun. It's really fun
+                        studying the linguistic features of a language, and it really helps me learn new languages both
+                        faster and more efficiently.<br>
+                        However, even though I try to master all languages listed below, <b>I pretty much never had the
+                            chance to practice listening and speaking throughout my journey.</b><br>
+                        I have trouble thinking of the appropriate vocabulary for sentences, especially in real-life
+                        conversations.<br><br>
+
+                        Here are my fluency levels in every language I study, measured using the
+                        <a href="https://www.coe.int/en/web/common-european-framework-reference-languages/level-descriptions"
+                            target="_blank">
+                            CEFR language levels
+                        </a>.
+                    </blockquote>
+
+                    <table id="languages-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Language Name
+                                </th>
+                                <th>
+                                    Fluency Level(s)
+                                </th>
+                                <th>
+                                    Description
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>
+                                    <div class="language-header">
+                                        <img src="./assets/icons/south-korea.svg" alt="" class="language-icon"> Korean
+                                    </div>
+                                </th>
+                                <td>
+                                    <span class="fluency-green">C1</span>, <span class="fluency-native">Native</span>
+                                </td>
+                                <td>
+                                    Although Korean is, and has always been my native language, recently I couldn't pay
+                                    much attention in studying Korean vocabulary / grammar, since I tried to focus on
+                                    learning deeper about more languages and my interests. This resulted in my Korean
+                                    skills significantly decreasing.
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <div class="language-header">
+                                        <img src="./assets/icons/united-states.svg" alt="" class="language-icon">
+                                        English
+                                    </div>
+                                </th>
+                                <td>
+                                    <span class="fluency-green">B2 ~ C1</span>
+                                </td>
+                                <td>
+                                    For learning English <span class="dim">(and pretty much most of the languages
+                                        below)</span>, I used the immersion method. I talked to a lot of online friends,
+                                    and consumed a HECK TON of English content.
+                                    This was really effective for me, because it was both fun and beneficial. English is
+                                    one of the hardest languages to learn, so if you ever feel stuck, <b>you should
+                                        definitely try out the immersion method!</b>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <div class="language-header">
+                                        <img src="./assets/icons/japan.svg" alt="" class="language-icon"> Japanese
+                                    </div>
+                                </th>
+                                <td>
+                                    <span class="fluency-yellow">B1 ~ B2</span><br><i>N4 ~ N3</i>
+                                </td>
+                                <td>
+                                    I started learning Japanese some-time around <b>March 2025</b> because I discovered
+                                    Japanese music and anime.
+                                    I really like talking to my friends in Japanese, as well as comparing the language
+                                    with Korean. <span class="dim">(They actually share grammar and vocabulary
+                                        roots!)</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <div class="language-header">
+                                        <img src="./assets/icons/china.svg" alt="" class="language-icon"> Chinese
+                                    </div>
+                                </th>
+                                <td>
+                                    <span class="fluency-orange">A2 ~ B1</span><br><i>HSK 1</i>
+                                </td>
+                                <td>
+                                    I used to be <b>somewhat decent</b> at Chinese <i>(HSK 2~3)</i> when I was younger,
+                                    but <b>I forgot most of it</b> due to dismotivation.
+                                    Recently, I got motivated to learn Chinese again for some reason, so I'm trying my
+                                    best to remember all the vocabulary. I blame my younger self for this, Chinese vocab
+                                    is way too stressful to learn aaa
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <div class="language-header">
+                                        <img src="./assets/icons/netherlands.svg" alt="" class="language-icon"> Dutch
+                                    </div>
+                                </th>
+                                <td>
+                                    <span class="fluency-red">A2</span>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <div class="language-header">
+                                        <img src="./assets/icons/germany.svg" alt="" class="language-icon"> German
+                                    </div>
+                                </th>
+                                <td>
+                                    <span class="fluency-red">A1</span>
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-page" id="profile-page-4">
+            <div class="profile-container">
+                <h2>Thank you for reading!</h2>
+
+                <p>
+                    Thank <i>you</i> for reading this to the end! You are one of the best people I've seen so far!<br>
+                    <b>I update this project pretty much every day, so I will add more stuff about myself as time
+                        continues.</b><br>
+                    So please check here frequently, but only if you'd like!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="navigation">
+        <div id="left-navigation">
+            <button id="leftest-button">&lt;&lt;-</button>
+            <button id="left-button">&lt;-</button>
+        </div>
+
+        <div id="right-navigation">
+            <button id="rightest-button">-&gt;&gt;</button>
+            <button id="right-button">-&gt;</button>
+        </div>
+    </div>
+
+    <script src="/out/etc/profile.js"></script>
+    <script>
+        "use strict";
+        const topPanel = document.createElement('div');
+        topPanel.id = 'top-panel';
+        const topPanelLinks = document.createElement('nav');
+        topPanelLinks.id = 'top-panel--links';
+        const topPanelLogo = document.createElement('div');
+        topPanelLogo.id = 'top-panel--logo';
+        const topPanelLogoText = document.createElement('p');
+        topPanelLogoText.textContent = 'lanzoor.dev';
+        const topPanelNavigation = document.createElement('div');
+        topPanelNavigation.id = 'top-panel--navigation';
+        topPanelNavigation.classList.add('navigation-toggle');
+        const topPanelNavigationText = document.createElement('p');
+        topPanelNavigationText.textContent = 'Navigation';
+        const topPanelNavigationIcon = document.createElement('img');
+        topPanelNavigationIcon.src = '/assets/icons/hamburger.svg';
+        topPanelNavigationIcon.alt = '☰';
+        const navigationOverlay = document.createElement('div');
+        navigationOverlay.id = 'navigation-overlay';
+        const navigationPanel = document.createElement('div');
+        navigationPanel.id = 'navigation-panel';
+        const navigationClose = document.createElement('div');
+        navigationClose.id = 'navigation--close';
+        navigationClose.classList.add('navigation-toggle');
+        const navigationCloseText = document.createElement('p');
+        navigationCloseText.textContent = 'Close';
+        const navigationCloseIcon = document.createElement('img');
+        navigationCloseIcon.src = '/assets/icons/close.svg';
+        navigationCloseIcon.alt = '☰';
+        const navigationPanelNav = document.createElement('nav');
+        const navigationPanelList = document.createElement('ul');
+        class Destination {
+            constructor(link, name, childElements) {
+                this.link = link;
+                this.name = name;
+                this.childElements = childElements;
+            }
+            appendTo(parent) {
+                const textEl = document.createElement('div');
+                const linkEl = document.createElement('a');
+                if (!this.childElements) {
+                    linkEl.href = this.link;
+                    if (!this.link.startsWith('/')) {
+                        linkEl.target = '_blank';
+                    }
+                }
+                else {
+                    linkEl.classList.add('disabled');
+                }
+                linkEl.textContent = this.name;
+                if (parent instanceof HTMLUListElement) {
+                    const listItemEl = document.createElement('li');
+                    parent.appendChild(listItemEl);
+                    textEl.appendChild(linkEl);
+                    listItemEl.appendChild(textEl);
+                    if (this.childElements) {
+                        const arrowEl = document.createElement('img');
+                        arrowEl.src = '/assets/icons/caret-down.svg';
+                        arrowEl.alt = '▼';
+                        arrowEl.classList.add('chevron');
+                        arrowEl.setAttribute('aria-expanded', 'false');
+                        textEl.appendChild(arrowEl);
+                        textEl.addEventListener('click', () => {
+                            const expanded = arrowEl.getAttribute('aria-expanded') === 'true';
+                            const allDropdowns = parent.querySelectorAll('ul.dropdown');
+                            allDropdowns.forEach((dropdown) => dropdown.classList.remove('open'));
+                            const allArrows = parent.querySelectorAll('img.chevron');
+                            allArrows.forEach((arrow) => {
+                                arrow.setAttribute('aria-expanded', 'false');
+                                arrow.classList.remove('open');
+                            });
+                            const childList = listItemEl.nextElementSibling;
+                            if (childList && childList.classList.contains('dropdown')) {
+                                arrowEl.setAttribute('aria-expanded', String(!expanded));
+                                childList.classList.toggle('open', !expanded);
+                                arrowEl.classList.toggle('open', !expanded);
+                            }
+                        });
+                        const childListEl = document.createElement('ul');
+                        childListEl.classList.add('dropdown');
+                        for (const child of this.childElements) {
+                            child.appendTo(childListEl);
+                        }
+                        parent.appendChild(childListEl);
+                    }
+                }
+                else if (parent instanceof HTMLElement) {
+                    parent.appendChild(linkEl);
+                    linkEl.href = this.link;
+                    if (this.childElements) {
+                        const childDivEl = document.createElement('div');
+                        childDivEl.classList.add('inline-dropdown');
+                        for (const child of this.childElements) {
+                            child.appendTo(childDivEl);
+                        }
+                        parent.appendChild(childDivEl);
+                    }
+                }
+            }
+        }
+        let destinations = [
+            new Destination('/', 'Welcome!'),
+            new Destination('/profile', 'Profile'),
+            new Destination('/projects', 'Projects', [
+                new Destination('/projects', 'Project Portal'),
+                new Destination('https://www.youtube.com/@lanzoorgaming', 'Videos'),
+                new Destination('/projects/conlangs', 'Conlangs'),
+            ]),
+            new Destination('/docs', 'Documents', [
+                new Destination('/docs', 'Document Portal'),
+                new Destination('/docs/announcements', 'Announcements'),
+                new Destination('/api/docs', 'API Docs'),
+            ]),
+            new Destination('/credits', 'Credits', [
+                new Destination('/credits', 'Credits'),
+                new Destination('/credits/icons', 'Icon Credits'),
+            ]),
+            new Destination('/troubleshooting', 'Troubleshooting'),
+        ];
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.appendChild(topPanel);
+            topPanel.appendChild(topPanelLinks);
+            for (let destination of destinations) {
+                destination.appendTo(topPanelLinks);
+            }
+            topPanelLogo.appendChild(topPanelLogoText);
+            topPanelNavigation.appendChild(topPanelNavigationText);
+            topPanelNavigation.appendChild(topPanelNavigationIcon);
+            topPanel.appendChild(topPanelLogo);
+            topPanel.appendChild(topPanelNavigation);
+            topPanelLogo.addEventListener('click', () => {
+                window.location.href = '/';
+            });
+            document.body.appendChild(navigationOverlay);
+            navigationOverlay.appendChild(navigationPanel);
+            navigationClose.appendChild(navigationCloseText);
+            navigationClose.appendChild(navigationCloseIcon);
+            navigationPanel.appendChild(navigationClose);
+            navigationPanelNav.appendChild(navigationPanelList);
+            for (let destination of destinations) {
+                destination.appendTo(navigationPanelList);
+            }
+            navigationPanel.appendChild(navigationPanelNav);
+            Array.from(document.getElementsByClassName('navigation-toggle')).forEach((button) => {
+                button.addEventListener('click', () => {
+                    navigationOverlay.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+
+    <script>
+        "use strict";
+        function getLocalTime() {
+            const date = new Date();
+            const utc9 = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+            const year = utc9.getUTCFullYear();
+            const month = String(utc9.getUTCMonth() + 1).padStart(2, '0');
+            const day = String(utc9.getUTCDate()).padStart(2, '0');
+            let hour = utc9.getUTCHours();
+            const minute = String(utc9.getUTCMinutes()).padStart(2, '0');
+            const second = String(utc9.getUTCSeconds()).padStart(2, '0');
+            const millisecond = String(utc9.getUTCMilliseconds()).padStart(3, '0');
+            const determiner = hour < 12 ? 'AM' : 'PM';
+            const displayHour = hour % 12 || 12;
+            return `${year}-${month}-${day} ${String(displayHour).padStart(2, '0')}:${minute}:${second}.${millisecond} ${determiner}`;
+        }
+        const localTimeText = document.getElementById('local-time');
+        function updateLocalTime() {
+            localTimeText.textContent = getLocalTime();
+            requestAnimationFrame(updateLocalTime);
+        }
+        updateLocalTime();
+        let currentPage = 1;
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('javascript-indicator').classList.remove('active');
+        });
+        class Page {
+            constructor(page, name, element) {
+                this.pageNumber = page;
+                this.pageName = name;
+                this.pageEl = element;
+            }
+            format() {
+                return `Page ${this.pageNumber}/${pages.length} - <b>${this.pageName}</b>`;
+            }
+        }
+        let pages = [
+            new Page(1, 'Welcome!', document.getElementById('profile-page-1')),
+            new Page(2, 'About me', document.getElementById('profile-page-2')),
+            new Page(3, 'Interests (1)', document.getElementById('profile-page-3')),
+            new Page(4, 'Special Thanks', document.getElementById('profile-page-4')),
+        ];
+        const savedPage = sessionStorage.getItem('currentPage');
+        if (savedPage !== null) {
+            currentPage = Math.min(Math.max(parseInt(savedPage, 10), 1), pages.length);
+        }
+        let leftButton = document.getElementById('left-button');
+        let rightButton = document.getElementById('right-button');
+        let leftestButton = document.getElementById('leftest-button');
+        let rightestButton = document.getElementById('rightest-button');
+        let pageDescription = document.getElementById('profile-page-text');
+        let backgrounds = [
+            'linear-gradient(120deg, black, #38076f)',
+            'linear-gradient(140deg, black, #1e0e48)',
+            'linear-gradient(140deg, black, #1e0e48)',
+            'radial-gradient(circle at top, #0c1f3a 0%, transparent 55%), linear-gradient(140deg, #0a0214, #10051e 45%, #05010c)',
+        ];
+        function updateBackgroundAndUI() {
+            document.body.style.background = backgrounds[currentPage - 1];
+            pageDescription.innerHTML = pages[currentPage - 1].format();
+            leftButton.classList.toggle('active', currentPage > 1);
+            leftestButton.classList.toggle('active', currentPage > 1);
+            rightButton.classList.toggle('active', currentPage < pages.length);
+            rightestButton.classList.toggle('active', currentPage < pages.length);
+        }
+        function updatePagesVisibility() {
+            pages.forEach((page) => {
+                if (page.pageNumber === currentPage) {
+                    page.pageEl.classList.add('active');
+                }
+                else {
+                    page.pageEl.classList.remove('active');
+                }
+            });
+            updateBackgroundAndUI();
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            updatePagesVisibility();
+        });
+        function movePage(direction) {
+            const moveDirection = direction.replace('est', '');
+            const absolute = direction.endsWith('est');
+            let targetPageIndex = 0;
+            if (absolute) {
+                targetPageIndex = moveDirection === 'left' ? 1 : pages.length;
+            }
+            else {
+                targetPageIndex = moveDirection === 'right' ? currentPage + 1 : currentPage - 1;
+            }
+            if (targetPageIndex === currentPage)
+                return;
+            if (targetPageIndex < 1 || targetPageIndex > pages.length)
+                return;
+            const current = pages[currentPage - 1];
+            const next = pages[targetPageIndex - 1];
+            pages.forEach((page) => {
+                if (page !== next && page.pageEl.classList.contains('active') === false) {
+                    page.pageEl.style.display = 'none';
+                }
+            });
+            pageDescription.style.transition = 'none';
+            pageDescription.style.opacity = '0';
+            next.pageEl.style.display = 'block';
+            next.pageEl.offsetHeight;
+            next.pageEl.classList.add('no-transition');
+            next.pageEl.classList.add(moveDirection === 'right' ? 'off-down' : 'off-up');
+            next.pageEl.classList.remove('active', 'exit-up', 'exit-down');
+            next.pageEl.offsetHeight;
+            requestAnimationFrame(() => {
+                next.pageEl.classList.remove('no-transition');
+                pageDescription.style.transition = 'opacity 1s ease';
+                pageDescription.style.opacity = '1';
+                current.pageEl.classList.add(moveDirection === 'right' ? 'exit-up' : 'exit-down');
+                current.pageEl.classList.remove('active');
+                next.pageEl.classList.add('active');
+                next.pageEl.classList.remove('off-up', 'off-down');
+                current.pageEl.addEventListener('transitionend', () => {
+                    current.pageEl.classList.remove('exit-up', 'exit-down');
+                }, { once: true });
+            });
+            currentPage = targetPageIndex;
+            sessionStorage.setItem('currentPage', String(currentPage));
+            updateBackgroundAndUI();
+        }
+        leftButton.addEventListener('click', () => movePage('left'));
+        rightButton.addEventListener('click', () => movePage('right'));
+        leftestButton.addEventListener('click', () => movePage('leftest'));
+        rightestButton.addEventListener('click', () => movePage('rightest'));
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') {
+                if (event.shiftKey) {
+                    movePage('leftest');
+                }
+                else {
+                    movePage('left');
+                }
+            }
+            if (event.key === 'ArrowRight') {
+                if (event.shiftKey) {
+                    movePage('rightest');
+                }
+                else {
+                    movePage('right');
+                }
+            }
+        });
+
+    </script>
+</body>
+
+</html>
