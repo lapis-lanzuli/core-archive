@@ -9,7 +9,7 @@
 <p>
     <b>
         this site is just an archive containing projects and works that do not really belong to the
-        <a href="https://www.lapis-lanzuli.dev"> main website </a>, or just PrC in general.
+        <a href="https://www.lapis-lanzuli.dev"> main website </a>.
     </b><br />
 
     this could be because of the project being old, outdated, or off-topic. most of these projects
@@ -19,9 +19,8 @@
 <blockquote>
     <p>
         <b>
-            please visit
-            <a href="https://www.lapis-lanzuli.dev">lapis-lanzuli.dev</a> first if you want more information
-            about me.
+            if you want more information about me, then please visit the
+            <a href="https://www.lapis-lanzuli.dev">main website</a> first.
         </b><br />
 
         this is NOT a proper introduction site.
@@ -106,7 +105,9 @@
             </p>
 
             <p>
-                <b>as of dec 12th, 2026, this project has been converted into a private archive.</b>
+                <b>
+                    as of dec 12th, 2026, this project has been converted into a private archive.
+                </b><br />
                 CLI tool made in Python, for displaying element and isotope information.
             </p>
 
